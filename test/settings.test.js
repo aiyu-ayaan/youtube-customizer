@@ -136,3 +136,19 @@ test('manifest: no script file is listed for both worlds', () => {
     }
   }
 });
+
+test('manifest: every file it references exists', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const manifest = require('../manifest.json');
+  const files = [
+    ...Object.values(manifest.icons),
+    ...Object.values(manifest.action.default_icon),
+    manifest.action.default_popup,
+    manifest.options_ui.page,
+    ...manifest.content_scripts.flatMap((entry) => entry.js),
+  ];
+  for (const file of files) {
+    assert.ok(fs.existsSync(path.join(__dirname, '..', file)), `${file} is missing`);
+  }
+});
