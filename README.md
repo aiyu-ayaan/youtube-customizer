@@ -71,11 +71,21 @@ The settings page opens from the toolbar icon and from the extension's options.
 
 ## Install
 
-The extension is not on the Chrome Web Store yet. Load it unpacked:
+The extension is not on the Chrome Web Store yet, so it is installed locally in Chrome's developer mode.
 
-1. Open `chrome://extensions` and turn on **Developer mode**.
-2. Click **Load unpacked** and pick this folder (the one with `manifest.json`).
-3. Click the toolbar icon to open the settings.
+### From a release
+
+1. Download `youtube-customizer-vX.Y.Z.zip` from the [latest release](https://github.com/aiyu-ayaan/youtube-customizer/releases/latest) and unzip it. Keep the folder: Chrome loads the extension from it.
+2. Open `chrome://extensions` and turn on **Developer mode** (top right).
+3. Click **Load unpacked** and pick the unzipped folder, the one with `manifest.json`.
+4. Click the puzzle icon in the toolbar, pin **YouTube Customizer** and click it for the settings.
+
+To update, unzip the new release over the old folder, click the reload icon on the extension's card in `chrome://extensions`, and refresh your YouTube tabs. Your settings stay.
+
+### From source
+
+1. Clone this repository.
+2. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the clone.
 
 After pulling changes, click the reload icon on the extension card and refresh your YouTube tabs.
 
@@ -151,7 +161,7 @@ They work on the watch page, can be turned off in the settings, and are ignored 
 ## Run in development
 
 ```sh
-npm test   # unit tests for src/settings.js and src/player-helpers.js
+npm test   # unit tests for the settings, the player helpers and the release scripts
 ```
 
 There is nothing to build. Load the folder as described in [Install](#install), edit a file, reload the extension and refresh YouTube.
@@ -162,6 +172,7 @@ There is nothing to build. Load the folder as described in [Install](#install), 
 - `src/player.js`: the page-world (`"world": "MAIN"`) script for speed, quality, autoplay, volume boost, loop, screenshots, shortcuts and the speed badge.
 - `options/`: the settings page, also used as the toolbar popup.
 - `branding/` and `icons/`: the logo files and the extension's PNG icons.
+- `scripts/` and `.github/workflows/release.yml`: the release automation, see [Releases](#releases).
 
 ## Known limits
 
@@ -171,6 +182,10 @@ There is nothing to build. Load the folder as described in [Install](#install), 
 - Volume boost sends the video's sound through Web Audio. Chrome may keep it silent until you click or press a key on the page, and the routing stays until the tab is reloaded.
 - The dark themes swap YouTube's dark colours by value. A YouTube redesign with new colours needs a palette update in `src/settings.js`.
 - Speeds above 4x work, but YouTube's own speed menu does not list them.
+
+## Releases
+
+A release is a zip of the extension on the [Releases](https://github.com/aiyu-ayaan/youtube-customizer/releases) page. A commit subject on `master` that starts with `!fix`, `!feat` or `!major` opens a release PR that bumps the version and writes the CHANGELOG entry. Merging that PR builds the zip, tags the version and publishes the release. The marker rules, the manual steps and the one repository setting it needs are in [`docs/RELEASE.md`](docs/RELEASE.md). The history of changes is in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Branding
 
@@ -186,4 +201,4 @@ MIT, see [LICENSE](LICENSE).
 npm test
 ```
 
-The tests cover the settings schema and its limits, every CSS rule the builder produces, the theme swap, the Shorts redirect path, the speed and quality helpers, and that the manifest never lists a file for both worlds and only references files that exist.
+The tests cover the settings schema and its limits, every CSS rule the builder produces, the theme swap, the Shorts redirect path, the speed and quality helpers, the release version rules and scripts, and that the manifest never lists a file for both worlds and only references files that exist.
