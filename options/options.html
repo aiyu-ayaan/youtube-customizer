@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>YouTube Customizer</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>YouTube Customizer</h1>
+
+    <section>
+      <h2>Layout</h2>
+      <label>Videos per row <select data-key="videosPerRow"></select></label>
+      <label>Videos per row (channel) <select data-key="channelVideosPerRow"></select></label>
+      <label>Shorts per row <select data-key="shortsPerRow"></select></label>
+      <label>Shorts per row (channel) <select data-key="channelShortsPerRow"></select></label>
+    </section>
+
+    <section>
+      <h2>Hide</h2>
+      <label><input type="checkbox" data-key="hideShorts"> Hide Shorts everywhere</label>
+      <label><input type="checkbox" data-key="hideReleases"> Hide channel Releases tab</label>
+      <label><input type="checkbox" data-key="hideChat"> Hide live chat</label>
+      <label><input type="checkbox" data-key="hideComments"> Hide comments</label>
+    </section>
+
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+  <script src="../src/settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
