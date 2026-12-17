@@ -5,6 +5,11 @@
 
   const LABELS = {
     theme: { default: 'YouTube default', black: 'Pure black (OLED)', dim: 'Dim blue-grey', midnight: 'Midnight blue' },
+    defaultSpeed: { 0: 'YouTube default' },
+    defaultQuality: {
+      auto: 'YouTube default', hd2160: '2160p (4K)', hd1440: '1440p', hd1080: '1080p', hd720: '720p',
+      large: '480p', medium: '360p', small: '240p', tiny: '144p',
+    },
   };
 
   for (const select of document.querySelectorAll('select[data-key]')) {
@@ -14,7 +19,7 @@
       select.add(new Option('YouTube default', '0'));
       for (let n = 1; n <= field.max; n++) select.add(new Option(String(n), String(n)));
     } else {
-      for (const value of field.values) select.add(new Option(LABELS[key]?.[value] ?? String(value), String(value)));
+      for (const value of field.values) select.add(new Option(LABELS[key]?.[value] ?? (key === 'defaultSpeed' ? `${value}x` : String(value)), String(value)));
     }
   }
 

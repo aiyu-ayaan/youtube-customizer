@@ -3,6 +3,9 @@
   'use strict';
 
   const THEMES = ['default', 'black', 'dim', 'midnight'];
+  const SPEEDS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3, 3.5, 4];
+  // YouTube's quality names, highest first.
+  const QUALITIES = ['hd2160', 'hd1440', 'hd1080', 'hd720', 'large', 'medium', 'small', 'tiny'];
 
   // kind: int = 0 (YouTube default) or 1..max, bool, enum, range = clamped number, color = #rrggbb
   const SCHEMA = {
@@ -26,6 +29,9 @@
     brightness: { kind: 'range', min: 0, max: 200, default: 100 },
     contrast: { kind: 'range', min: 0, max: 200, default: 100 },
     saturation: { kind: 'range', min: 0, max: 200, default: 100 },
+    defaultSpeed: { kind: 'enum', values: [0, ...SPEEDS], default: 0 }, // 0 = leave as is
+    defaultQuality: { kind: 'enum', values: ['auto', ...QUALITIES], default: 'auto' },
+    disableAutoplay: { kind: 'bool' },
   };
 
   const DEFAULT_BY_KIND = { int: 0, bool: false };
@@ -210,7 +216,17 @@
     return m ? `/watch?v=${m[1]}` : null;
   }
 
-  const api = { DEFAULTS, LIMITS, SCHEMA, THEMES, normalize, buildCss, themeCss, shortsWatchUrl };
+  // The wanted quality if offered, else the best one below it, else the lowest offered.
+  // null means leave YouTube's choice alone.
+  function pickQuality(available, wanted) {
+    const want = QUALITIES.indexOf(wanted);
+    if (want < 0) return null;
+    const offered = QUALITIES.filter((q) => available.includes(q));
+    if (!offered.length) return null;
+    return offered.find((q) => QUALITIES.indexOf(q) >= want) || offered[offered.length - 1];
+  }
+
+  const api = { DEFAULTS, LIMITS, SCHEMA, THEMES, QUALITIES, normalize, buildCss, themeCss, shortsWatchUrl, pickQuality };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.YTC = api;
 })(globalThis);

@@ -3,12 +3,30 @@
   "name": "YouTube Customizer",
   "version": "1.0.0",
   "description": "Set videos and Shorts per row, and hide Shorts, Releases, live chat and comments on YouTube.",
-  "permissions": ["storage"],
+  "permissions": [
+    "storage"
+  ],
   "content_scripts": [
     {
-      "matches": ["https://www.youtube.com/*"],
-      "js": ["src/settings.js", "src/content.js"],
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "src/settings.js",
+        "src/content.js"
+      ],
       "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "src/settings.js",
+        "src/player.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
     }
   ],
   "options_ui": {
@@ -18,5 +36,6 @@
   "action": {
     "default_title": "YouTube Customizer",
     "default_popup": "options/options.html"
-  }
+  },
+  "minimum_chrome_version": "111"
 }

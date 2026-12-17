@@ -82,3 +82,23 @@ test('shortsWatchUrl: maps Shorts paths to the watch page only', () => {
   assert.equal(shortsWatchUrl('/watch'), null);
   assert.equal(shortsWatchUrl('/@x/shorts'), null);
 });
+
+test('normalize: player defaults accept option strings from the settings page', () => {
+  const s = normalize({ defaultSpeed: '1.5', defaultQuality: 'hd1080', disableAutoplay: true });
+  assert.equal(s.defaultSpeed, 1.5);
+  assert.equal(s.defaultQuality, 'hd1080');
+  assert.equal(s.disableAutoplay, true);
+  assert.equal(normalize({ defaultSpeed: '1.6', defaultQuality: '4k' }).defaultSpeed, 0);
+  assert.equal(normalize({ defaultQuality: '4k' }).defaultQuality, 'auto');
+});
+
+test('pickQuality: exact, next lower, lowest, or none', () => {
+  const { pickQuality } = require('../src/settings.js');
+  const levels = ['hd1440', 'hd1080', 'large', 'medium', 'auto'];
+  assert.equal(pickQuality(levels, 'hd1080'), 'hd1080');
+  assert.equal(pickQuality(levels, 'hd2160'), 'hd1440');
+  assert.equal(pickQuality(levels, 'hd720'), 'large');
+  assert.equal(pickQuality(levels, 'tiny'), 'medium');
+  assert.equal(pickQuality(levels, 'auto'), null);
+  assert.equal(pickQuality(['auto'], 'hd1080'), null);
+});

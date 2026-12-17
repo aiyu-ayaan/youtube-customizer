@@ -49,6 +49,7 @@
     render();
     if (settings.hideShorts) tagShortsChips();
     redirectShorts();
+    sendToPage();
     // The player sizes its video in JS, so let it re-measure after layout changes.
     window.dispatchEvent(new Event('resize'));
   }
@@ -60,6 +61,12 @@
       if (chip.textContent.trim() === 'Shorts') chip.setAttribute('data-ytc-shorts-chip', '');
     }
   }
+
+  // player.js runs in the page's JS world; only strings cross between the two worlds.
+  function sendToPage() {
+    document.dispatchEvent(new CustomEvent('ytc:settings', { detail: JSON.stringify(settings) }));
+  }
+  document.addEventListener('ytc:ready', sendToPage);
 
   function redirectShorts() {
     if (!settings.shortsAsVideos) return;
