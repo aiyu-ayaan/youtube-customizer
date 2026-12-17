@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { DEFAULTS, normalize, buildCss } = require('../src/settings.js');
+const { DEFAULTS, normalize, buildCss, themeCss } = require('../src/settings.js');
 
 test('normalize: missing or junk input gives defaults', () => {
   assert.deepEqual(normalize(undefined), DEFAULTS);
@@ -41,4 +41,35 @@ test('buildCss: hide toggles add only their own rules', () => {
   for (const key of ['hideShorts', 'hideReleases', 'hideChat', 'hideComments']) {
     assert.match(buildCss({ [key]: true }), /\{ display: none !important; \}$/);
   }
+});
+
+test('normalize: new field kinds fall back to defaults on junk', () => {
+  const s = normalize({ theme: 'neon', accentColor: 'red', brightness: 'x', contrast: 500, saturation: -5, cinemaMode: 1 });
+  assert.equal(s.theme, 'default');
+  assert.equal(s.accentColor, '#ff0033');
+  assert.equal(s.brightness, 100);
+  assert.equal(s.contrast, 200);
+  assert.equal(s.saturation, 0);
+  assert.equal(s.cinemaMode, false);
+  assert.equal(normalize({ accentColor: '#00AAFF' }).accentColor, '#00aaff');
+  assert.equal(normalize({ theme: 'black' }).theme, 'black');
+});
+
+test('buildCss: player and appearance options', () => {
+  assert.match(buildCss({ hideEndScreens: true }), /\.ytp-ce-element/);
+  assert.match(buildCss({ hideRelated: true }), /ytd-watch-flexy #related/);
+  assert.match(buildCss({ hideHomeChips: true }), /page-subtype="home"\] ytd-feed-filter-chip-bar-renderer/);
+  assert.match(buildCss({ cinemaMode: true }), /box-shadow: 0 0 0 100vmax/);
+  assert.match(buildCss({ widePlayer: true }), /\[theater\] #full-bleed-container/);
+  assert.doesNotMatch(buildCss({ accentColor: '#123456' }), /#123456/);
+  assert.match(buildCss({ accentEnabled: true, accentColor: '#123456' }), /background: #123456 !important/);
+  assert.match(buildCss({ brightness: 120 }), /filter: brightness\(120%\) contrast\(100%\) saturate\(100%\)/);
+});
+
+test('themeCss: swaps known dark colours by value, ignores the rest', () => {
+  const decls = [['--t1', '#0f0f0f'], ['--t2', ' #212121 '], ['--t3', '#ff0000'], ['color', '#0f0f0f']];
+  const css = themeCss('black', decls);
+  assert.equal(css, '[dark], html[dark] { --t1: #000000 !important; --t2: #121212 !important; }');
+  assert.equal(themeCss('default', decls), '');
+  assert.equal(themeCss('black', []), '');
 });

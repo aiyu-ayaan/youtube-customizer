@@ -23,6 +23,21 @@
       <label><input type="checkbox" data-key="hideReleases"> Hide channel Releases tab</label>
       <label><input type="checkbox" data-key="hideChat"> Hide live chat</label>
       <label><input type="checkbox" data-key="hideComments"> Hide comments</label>
+      <label><input type="checkbox" data-key="hideEndScreens"> Hide end screens and info cards</label>
+      <label><input type="checkbox" data-key="hideRelated"> Hide related videos next to the player</label>
+      <label><input type="checkbox" data-key="hideHomeChips"> Hide topic chips on the home page</label>
+    </section>
+
+    <section>
+      <h2>Appearance</h2>
+      <label><input type="checkbox" data-key="cinemaMode"> Cinema mode (dim the page while playing)</label>
+      <label><input type="checkbox" data-key="widePlayer"> Wide player (theater mode fills the window)</label>
+      <label>Dark theme <select data-key="theme"></select></label>
+      <label><input type="checkbox" data-key="accentEnabled"> Custom progress bar colour <input type="color" data-key="accentColor"></label>
+      <label>Brightness <span><input type="range" data-key="brightness" min="0" max="200" step="5"> <output></output></span></label>
+      <label>Contrast <span><input type="range" data-key="contrast" min="0" max="200" step="5"> <output></output></span></label>
+      <label>Saturation <span><input type="range" data-key="saturation" min="0" max="200" step="5"> <output></output></span></label>
+      <button type="button" id="reset-filters">Reset video filters</button>
     </section>
 
     <p id="status" role="status" aria-live="polite"></p>

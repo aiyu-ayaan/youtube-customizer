@@ -48,3 +48,28 @@ select {
   min-height: 1.4em;
   opacity: 0.7;
 }
+
+input[type="color"] {
+  margin-left: auto;
+  width: 40px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+label > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+output {
+  min-width: 3.5em;
+  text-align: right;
+}
+
+button {
+  margin-top: 6px;
+  padding: 4px 10px;
+}
