@@ -1,6 +1,88 @@
+<img src="branding/app-icon.svg" alt="YouTube Customizer logo" width="72" />
+
 # YouTube Customizer
 
-Chrome extension (Manifest V3, Chrome 111+) that tunes YouTube's layout and player.
+![Chrome](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white)
+![Chrome 111+](https://img.shields.io/badge/Chrome-111%2B-informational)
+![JavaScript](https://img.shields.io/badge/code-JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![No build step](https://img.shields.io/badge/build%20step-none-success)
+![Dependencies](https://img.shields.io/badge/dependencies-none-success)
+![Tests](https://img.shields.io/badge/tests-node%3Atest-339933?logo=nodedotjs&logoColor=white)
+![Privacy](https://img.shields.io/badge/data%20collected-none-success)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+A Chrome extension that tunes YouTube to how you watch it. Pick how many videos
+and Shorts sit in a row, remove Shorts and other clutter, set a default speed and
+quality, boost the volume, loop a section, save a screenshot and restyle the
+page. Plain JavaScript, no build step and no dependencies. Everything runs in
+your browser and nothing is sent anywhere.
+
+- **Layout**: 1 to 8 videos per row on the home and subscription pages and on channels, and its own count for Shorts, each one defaulting to YouTube's layout
+- **Hide Shorts everywhere**: the home shelf, Shorts mixed into feeds, search and the watch sidebar, the sidebar entry, the channel tab and the search filter. What is left is a clean long-video feed with no gaps
+- **Open Shorts in the normal player**: a Short opens as a regular video, with the seekbar and speed controls
+- **Hide the rest**: the channel Releases tab, live chat, comments, end screens and info cards, related videos beside the player, and the topic chips on the home page
+- **Player defaults**: a speed from 0.25x to 4x and a quality from 144p to 4K for every video, and autoplay turned off. They apply again on each new video, and ads are skipped
+- **Speed badge**: a translucent label above the seekbar shows the speed whenever it is not 1x, and fades with the player controls
+- **Keyboard shortcuts**: step the speed from 0.25x up to 16x, loop the video, loop a section (A-B) and save a PNG of the current frame
+- **Volume boost** up to 10x
+- **Look**: cinema mode that dims the page while a video plays, a wide player that fills the window in theater mode, three dark themes (pure black, dim blue-grey, midnight blue), a custom progress bar colour, and video brightness, contrast and saturation
+- Changes apply at once to every open YouTube tab, and your settings sync with your Chrome profile
+
+Not affiliated with or endorsed by YouTube or Google. YouTube is a trademark of Google LLC.
+
+## How it fits together
+
+```mermaid
+flowchart LR
+    subgraph Browser["Chrome"]
+        Opts["Settings page<br/>options/"]
+        Store[("chrome.storage.sync")]
+        subgraph Tab["youtube.com tab"]
+            Content["content.js<br/>isolated world"]
+            Player["player.js<br/>page world"]
+            Page["YouTube page<br/>styles and DOM"]
+            API["#movie_player API"]
+        end
+    end
+    Shared["settings.js<br/>schema, validation, CSS builder"]
+
+    Opts -->|save| Store
+    Store -->|change event| Content
+    Content -->|"one injected style,<br/>theme, Shorts redirect"| Page
+    Content -->|"settings as JSON<br/>in a DOM event"| Player
+    Player --> API
+    Shared -.-> Opts
+    Shared -.-> Content
+```
+
+`settings.js` holds one typed schema, so the settings page, the content script and
+the tests all validate a setting the same way. `content.js` turns the settings into
+a single injected stylesheet. `player.js` runs in the page's own JavaScript world,
+where it can call YouTube's player, and gets its settings from `content.js` as a
+string in a DOM event.
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/settings.png" alt="The settings page" width="360" />
+</p>
+
+The settings page opens from the toolbar icon and from the extension's options.
+
+## Install
+
+The extension is not on the Chrome Web Store yet. Load it unpacked:
+
+1. Open `chrome://extensions` and turn on **Developer mode**.
+2. Click **Load unpacked** and pick this folder (the one with `manifest.json`).
+3. Click the toolbar icon to open the settings.
+
+After pulling changes, click the reload icon on the extension card and refresh your YouTube tabs.
+
+## Requirements
+
+- Chrome 111 or newer, or another Chromium browser with Manifest V3 support.
+- Node 18 or newer, only to run the tests.
 
 ## Settings
 
@@ -8,68 +90,100 @@ Chrome extension (Manifest V3, Chrome 111+) that tunes YouTube's layout and play
 
 | Setting | Range |
 |---|---|
-| Videos per row | YouTube default, 1–8 |
-| Videos per row (channel pages) | YouTube default, 1–8 |
-| Shorts per row | YouTube default, 1–6 |
-| Shorts per row (channel pages) | YouTube default, 1–8 |
+| Videos per row | YouTube default, 1 to 8 |
+| Videos per row (channel pages) | YouTube default, 1 to 8 |
+| Shorts per row | YouTube default, 1 to 6 |
+| Shorts per row (channel pages) | YouTube default, 1 to 8 |
 
 **Hide**
 
-- Shorts everywhere: shelves, Shorts in feeds/search/watch sidebar, sidebar entry, channel Shorts tab, search filter chip.
-- Open Shorts in the normal video player (`/shorts/<id>` goes to `/watch?v=<id>`).
-- Channel Releases tab, live chat, comments.
-- End screens and info cards, related videos next to the player, topic chips on the home page.
+| Setting | What it removes |
+|---|---|
+| Hide Shorts everywhere | Shelves, Shorts in feeds, search and the watch sidebar, the sidebar entry, the channel tab, the search filter |
+| Open Shorts in the normal video player | Nothing; `/shorts/<id>` opens as `/watch?v=<id>` |
+| Hide channel Releases tab | The Releases tab on channels |
+| Hide live chat | Chat beside a live stream |
+| Hide comments | The comments section |
+| Hide end screens and info cards | The cards that cover the end of a video |
+| Hide related videos | The video list beside the player |
+| Hide topic chips | The topic filter row on the home page |
 
 **Player**
 
-- Default speed (0.25x–4x) and default quality (144p–4K, falls back to the best lower one).
-- Turn off autoplay.
-- Volume boost, 1x–10x.
-- Speed badge: a translucent label above the seekbar shows the current speed whenever it is not 1x, and hides with the player controls.
-- Keyboard shortcuts on the watch page (can be turned off):
-
-| Keys | Action |
+| Setting | Range |
 |---|---|
-| `[` / `]` | Speed down / up by 0.25x (0.25x–16x) |
-| `\` | Reset to the default speed |
-| `Shift`+`L` | Loop the whole video |
-| `Shift`+`A` | A-B loop: set start, set end, turn off |
-| `Shift`+`S` | Save a PNG screenshot of the current frame |
+| Default speed | YouTube default, 0.25x to 4x |
+| Default quality | YouTube default, 144p to 4K (the best lower one when a video has no such level) |
+| Turn off autoplay | On or off |
+| Volume boost | 1x to 10x |
+| Keyboard shortcuts | On or off |
 
 **Appearance**
 
-- Cinema mode: dims the page while a video plays.
-- Wide player: theater mode fills the window height.
-- Dark theme variants: pure black (OLED), dim blue-grey, midnight blue. Needs YouTube's dark appearance.
-- Custom progress bar colour.
-- Video brightness, contrast and saturation.
+| Setting | Range |
+|---|---|
+| Cinema mode | On or off |
+| Wide player | On or off |
+| Dark theme | YouTube default, pure black (OLED), dim blue-grey, midnight blue |
+| Custom progress bar colour | Any colour |
+| Brightness, contrast, saturation | 0% to 200% each |
 
-Changes apply immediately to open YouTube tabs.
+The dark themes need YouTube's dark appearance.
 
-## Install (unpacked)
+## Keyboard shortcuts
 
-1. Open `chrome://extensions` and turn on **Developer mode**.
-2. Click **Load unpacked** and pick this folder.
-3. Click the extension icon (or its **Details > Extension options**) to change settings.
+They work on the watch page, can be turned off in the settings, and are ignored while you type.
 
-After pulling changes, click the reload icon on the extension card and refresh YouTube tabs.
+| Keys | Action |
+|---|---|
+| `[` / `]` | Speed down / up by 0.25x (0.25x to 16x) |
+| `\` | Reset to the default speed |
+| `Shift` + `L` | Loop the whole video |
+| `Shift` + `A` | A-B loop: set the start, set the end, turn it off |
+| `Shift` + `S` | Save a PNG of the current frame |
 
-## Development
+## Privacy
+
+- The only permission is `storage`, and the extension runs only on `https://www.youtube.com/*`.
+- Settings live in `chrome.storage.sync`, so Chrome syncs them with your Google account like any other extension's settings.
+- No analytics, no tracking, no network requests of its own.
+
+## Run in development
 
 ```sh
-npm test   # unit tests for src/settings.js (Node 18+, no dependencies)
+npm test   # unit tests for src/settings.js and src/player-helpers.js
 ```
 
-- `src/settings.js`: settings schema, validation, CSS builder and small pure helpers. Shared by every script and the tests.
-- `src/content.js`: isolated-world content script. Injects the generated `<style>`, applies the theme, redirects Shorts, and forwards settings to `player.js`.
-- `src/player-helpers.js`: pure helpers for `player.js` (page world only; Chrome injects a file once per page, so no file may be listed for both worlds).
-- `src/player.js`: page-world (`"world": "MAIN"`) script that uses YouTube's player API for speed, quality, autoplay, volume boost, loop and screenshots.
-- `options/`: settings page, also used as the toolbar popup.
+There is nothing to build. Load the folder as described in [Install](#install), edit a file, reload the extension and refresh YouTube.
+
+- `src/settings.js`: the settings schema, validation, the CSS builder and the dark-theme palette swap. Shared by every script and the tests.
+- `src/content.js`: the isolated-world content script. Injects the generated style, applies the theme, redirects Shorts and forwards the settings to `player.js`.
+- `src/player-helpers.js`: pure helpers for `player.js`. Chrome injects a file only once per page, so no file may be listed for both worlds; a test checks that.
+- `src/player.js`: the page-world (`"world": "MAIN"`) script for speed, quality, autoplay, volume boost, loop, screenshots, shortcuts and the speed badge.
+- `options/`: the settings page, also used as the toolbar popup.
+- `branding/` and `icons/`: the logo files and the extension's PNG icons.
 
 ## Known limits
 
-- Home shelves of Shorts render at most 6 items, so "Shorts per row" on the home page tops out there.
+- The home page's Shorts shelf loads at most 6 items, so "Shorts per row" tops out at 6 there.
 - With a custom videos-per-row on the home page, the row just before a section (news, playlists) can end short, because YouTube places sections by its own per-row count.
-- The Releases tab, the sidebar Shorts entry and the search Shorts chip match English UI labels.
-- Volume boost routes the video's sound through Web Audio. Chrome may keep that silent until you click or press a key on the page, and the routing stays until the tab is reloaded.
-- Dark theme variants swap YouTube's dark colours by value; a YouTube redesign with new colours needs a palette update in `src/settings.js`.
+- The Releases tab, the sidebar Shorts entry and the search Shorts filter match English labels, so they stay visible when YouTube is set to another language.
+- Volume boost sends the video's sound through Web Audio. Chrome may keep it silent until you click or press a key on the page, and the routing stays until the tab is reloaded.
+- The dark themes swap YouTube's dark colours by value. A YouTube redesign with new colours needs a palette update in `src/settings.js`.
+- Speeds above 4x work, but YouTube's own speed menu does not list them.
+
+## Branding
+
+The logo is a grid of tiles in which one tile plays. Indigo `#4F46E5` and amber `#FBBF24` are the brand colours. `branding/` holds the colour, reversed, black and white logos, the app icon, and a heavier cut of the app icon for 16 and 32 px.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
+
+## Tests
+
+```sh
+npm test
+```
+
+The tests cover the settings schema and its limits, every CSS rule the builder produces, the theme swap, the Shorts redirect path, the speed and quality helpers, and that the manifest never lists a file for both worlds and only references files that exist.
