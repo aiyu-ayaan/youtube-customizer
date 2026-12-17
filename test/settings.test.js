@@ -10,7 +10,7 @@ test('normalize: missing or junk input gives defaults', () => {
 
 test('normalize: clamps per-row values to their limits', () => {
   const s = normalize({ videosPerRow: 9, channelVideosPerRow: 9, shortsPerRow: '3', channelShortsPerRow: -2 });
-  assert.equal(s.videosPerRow, 6);
+  assert.equal(s.videosPerRow, 8);
   assert.equal(s.channelVideosPerRow, 8);
   assert.equal(s.shortsPerRow, 3);
   assert.equal(s.channelShortsPerRow, 0);

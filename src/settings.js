@@ -9,7 +9,7 @@
 
   // kind: int = 0 (YouTube default) or 1..max, bool, enum, range = clamped number, color = #rrggbb
   const SCHEMA = {
-    videosPerRow: { kind: 'int', max: 6 },
+    videosPerRow: { kind: 'int', max: 8 },
     channelVideosPerRow: { kind: 'int', max: 8 },
     shortsPerRow: { kind: 'int', max: 6 },
     channelShortsPerRow: { kind: 'int', max: 8 },

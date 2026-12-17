@@ -8,7 +8,7 @@ Chrome extension (Manifest V3, Chrome 111+) that tunes YouTube's layout and play
 
 | Setting | Range |
 |---|---|
-| Videos per row | YouTube default, 1–6 |
+| Videos per row | YouTube default, 1–8 |
 | Videos per row (channel pages) | YouTube default, 1–8 |
 | Shorts per row | YouTube default, 1–6 |
 | Shorts per row (channel pages) | YouTube default, 1–8 |
