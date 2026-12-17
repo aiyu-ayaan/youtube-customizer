@@ -1,7 +1,7 @@
 // Injects one <style> built from the saved settings and keeps it in sync.
 (function () {
   'use strict';
-  const { DEFAULTS, normalize, buildCss, themeCss } = globalThis.YTC;
+  const { DEFAULTS, normalize, buildCss, themeCss, shortsWatchUrl } = globalThis.YTC;
 
   const style = document.createElement('style');
   style.id = 'youtube-customizer';
@@ -48,6 +48,7 @@
     settings = normalize(raw);
     render();
     if (settings.hideShorts) tagShortsChips();
+    redirectShorts();
     // The player sizes its video in JS, so let it re-measure after layout changes.
     window.dispatchEvent(new Event('resize'));
   }
@@ -59,6 +60,27 @@
       if (chip.textContent.trim() === 'Shorts') chip.setAttribute('data-ytc-shorts-chip', '');
     }
   }
+
+  function redirectShorts() {
+    if (!settings.shortsAsVideos) return;
+    const to = shortsWatchUrl(location.pathname);
+    if (to) location.replace(to);
+  }
+
+  // Catch clicks on Shorts links before YouTube's own router opens the Shorts player.
+  document.addEventListener('click', (e) => {
+    if (!settings.shortsAsVideos || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const link = e.target instanceof Element && e.target.closest('a[href^="/shorts/"]');
+    const to = link && shortsWatchUrl(new URL(link.href).pathname);
+    if (!to) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    location.assign(to);
+  }, true);
+
+  // Covers in-page navigation that does not come from a click, such as scrolling in the Shorts player.
+  document.addEventListener('yt-navigate-finish', redirectShorts);
+  window.addEventListener('popstate', redirectShorts);
 
   new MutationObserver(() => {
     if (settings.hideShorts) tagShortsChips();

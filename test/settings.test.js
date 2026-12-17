@@ -73,3 +73,12 @@ test('themeCss: swaps known dark colours by value, ignores the rest', () => {
   assert.equal(themeCss('default', decls), '');
   assert.equal(themeCss('black', []), '');
 });
+
+test('shortsWatchUrl: maps Shorts paths to the watch page only', () => {
+  const { shortsWatchUrl } = require('../src/settings.js');
+  assert.equal(shortsWatchUrl('/shorts/B5mW5H3qmTY'), '/watch?v=B5mW5H3qmTY');
+  assert.equal(shortsWatchUrl('/shorts/a-b_c/extra'), '/watch?v=a-b_c');
+  assert.equal(shortsWatchUrl('/shorts/'), null);
+  assert.equal(shortsWatchUrl('/watch'), null);
+  assert.equal(shortsWatchUrl('/@x/shorts'), null);
+});

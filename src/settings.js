@@ -11,6 +11,7 @@
     shortsPerRow: { kind: 'int', max: 6 },
     channelShortsPerRow: { kind: 'int', max: 8 },
     hideShorts: { kind: 'bool' },
+    shortsAsVideos: { kind: 'bool' },
     hideReleases: { kind: 'bool' },
     hideChat: { kind: 'bool' },
     hideComments: { kind: 'bool' },
@@ -203,7 +204,13 @@
     return `[dark], html[dark] { ${body} }`;
   }
 
-  const api = { DEFAULTS, LIMITS, SCHEMA, THEMES, normalize, buildCss, themeCss };
+  // "/shorts/<id>" -> "/watch?v=<id>", or null for any other path.
+  function shortsWatchUrl(pathname) {
+    const m = /^\/shorts\/([\w-]+)/.exec(pathname);
+    return m ? `/watch?v=${m[1]}` : null;
+  }
+
+  const api = { DEFAULTS, LIMITS, SCHEMA, THEMES, normalize, buildCss, themeCss, shortsWatchUrl };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.YTC = api;
 })(globalThis);
