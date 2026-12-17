@@ -157,6 +157,7 @@ They work on the watch page, can be turned off in the settings, and are ignored 
 - The only permission is `storage`, and the extension runs only on `https://www.youtube.com/*`.
 - Settings live in `chrome.storage.sync`, so Chrome syncs them with your Google account like any other extension's settings.
 - No analytics, no tracking, no network requests of its own.
+- Full text: [Privacy Policy](https://me.aiyu.co.in/youtube-customizer/privacy-policy) and [Terms and Conditions](https://me.aiyu.co.in/youtube-customizer/terms-and-conditions).
 
 ## Run in development
 
@@ -193,7 +194,7 @@ The logo is a grid of tiles in which one tile plays. Indigo `#4F46E5` and amber 
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE). Use of the extension is also covered by the [Terms and Conditions](https://me.aiyu.co.in/youtube-customizer/terms-and-conditions).
 
 ## Tests
 
