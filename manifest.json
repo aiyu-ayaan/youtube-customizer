@@ -22,7 +22,7 @@
         "https://www.youtube.com/*"
       ],
       "js": [
-        "src/settings.js",
+        "src/player-helpers.js",
         "src/player.js"
       ],
       "run_at": "document_start",

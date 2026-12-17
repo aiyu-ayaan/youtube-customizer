@@ -61,6 +61,7 @@ npm test   # unit tests for src/settings.js (Node 18+, no dependencies)
 
 - `src/settings.js`: settings schema, validation, CSS builder and small pure helpers. Shared by every script and the tests.
 - `src/content.js`: isolated-world content script. Injects the generated `<style>`, applies the theme, redirects Shorts, and forwards settings to `player.js`.
+- `src/player-helpers.js`: pure helpers for `player.js` (page world only; Chrome injects a file once per page, so no file may be listed for both worlds).
 - `src/player.js`: page-world (`"world": "MAIN"`) script that uses YouTube's player API for speed, quality, autoplay, volume boost, loop and screenshots.
 - `options/`: settings page, also used as the toolbar popup.
 

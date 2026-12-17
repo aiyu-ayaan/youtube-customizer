@@ -93,7 +93,7 @@ test('normalize: player defaults accept option strings from the settings page', 
 });
 
 test('pickQuality: exact, next lower, lowest, or none', () => {
-  const { pickQuality } = require('../src/settings.js');
+  const { pickQuality } = require('../src/player-helpers.js');
   const levels = ['hd1440', 'hd1080', 'large', 'medium', 'auto'];
   assert.equal(pickQuality(levels, 'hd1080'), 'hd1080');
   assert.equal(pickQuality(levels, 'hd2160'), 'hd1440');
@@ -104,7 +104,7 @@ test('pickQuality: exact, next lower, lowest, or none', () => {
 });
 
 test('stepSpeed: 0.25 steps, snapped and clamped', () => {
-  const { stepSpeed } = require('../src/settings.js');
+  const { stepSpeed } = require('../src/player-helpers.js');
   assert.equal(stepSpeed(1, 1), 1.25);
   assert.equal(stepSpeed(1, -1), 0.75);
   assert.equal(stepSpeed(1.1, 1), 1.25);
@@ -118,4 +118,21 @@ test('normalize: volume boost and shortcuts', () => {
   assert.equal(normalize({ volumeBoost: '3' }).volumeBoost, 3);
   assert.equal(normalize({ volumeBoost: 50 }).volumeBoost, 10);
   assert.equal(normalize({ volumeBoost: 0 }).volumeBoost, 1);
+});
+
+test('player-helpers QUALITIES matches the settings schema', () => {
+  const { QUALITIES } = require('../src/player-helpers.js');
+  const { QUALITIES: fromSettings } = require('../src/settings.js');
+  assert.deepEqual(QUALITIES, fromSettings);
+});
+
+test('manifest: no script file is listed for both worlds', () => {
+  const manifest = require('../manifest.json');
+  const seen = new Set();
+  for (const entry of manifest.content_scripts) {
+    for (const file of entry.js) {
+      assert.ok(!seen.has(file), `${file} is injected by two entries; Chrome only runs it once`);
+      seen.add(file);
+    }
+  }
 });

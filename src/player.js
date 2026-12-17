@@ -2,7 +2,7 @@
 // API on #movie_player. Settings arrive from content.js as a JSON string in a DOM event.
 (function () {
   'use strict';
-  const { pickQuality, stepSpeed } = globalThis.YTC;
+  const { pickQuality, stepSpeed } = globalThis.YTCPlayer;
 
   let s = null;
   let appliedFor = ''; // video id the defaults were last applied to

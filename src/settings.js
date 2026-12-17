@@ -218,25 +218,9 @@
     return m ? `/watch?v=${m[1]}` : null;
   }
 
-  // The wanted quality if offered, else the best one below it, else the lowest offered.
-  // null means leave YouTube's choice alone.
-  function pickQuality(available, wanted) {
-    const want = QUALITIES.indexOf(wanted);
-    if (want < 0) return null;
-    const offered = QUALITIES.filter((q) => available.includes(q));
-    if (!offered.length) return null;
-    return offered.find((q) => QUALITIES.indexOf(q) >= want) || offered[offered.length - 1];
-  }
-
-  // One 0.25x step up or down from the current rate, snapped to the 0.25 grid, within 0.25x..16x.
-  function stepSpeed(rate, direction) {
-    const snapped = Math.round(rate / 0.25) * 0.25;
-    return Math.min(16, Math.max(0.25, snapped + direction * 0.25));
-  }
-
   const api = {
     DEFAULTS, LIMITS, SCHEMA, THEMES, QUALITIES,
-    normalize, buildCss, themeCss, shortsWatchUrl, pickQuality, stepSpeed,
+    normalize, buildCss, themeCss, shortsWatchUrl,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.YTC = api;
