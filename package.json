@@ -1,0 +1,9 @@
+{
+  "name": "youtube-customizer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome extension to tune YouTube's grid layout and hide Shorts, Releases, chat and comments.",
+  "scripts": {
+    "test": "node --test test/"
+  }
+}
