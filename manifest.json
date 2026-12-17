@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "YouTube Customizer",
-  "version": "1.0.0",
-  "description": "Set videos and Shorts per row, and hide Shorts, Releases, live chat and comments on YouTube.",
+  "version": "1.1.0",
+  "description": "Tune YouTube: grid layout, hide Shorts and distractions, player defaults, themes, volume boost, loop and screenshots.",
   "permissions": [
     "storage"
   ],

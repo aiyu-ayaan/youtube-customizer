@@ -73,3 +73,23 @@ button {
   margin-top: 6px;
   padding: 4px 10px;
 }
+
+.keys {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 12px;
+  margin: 4px 0 0 24px;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.keys dd {
+  margin: 0;
+}
+
+kbd {
+  padding: 0 5px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font: 12px/1.5 ui-monospace, monospace;
+}

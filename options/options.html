@@ -34,6 +34,15 @@
       <label>Default speed <select data-key="defaultSpeed"></select></label>
       <label>Default quality <select data-key="defaultQuality"></select></label>
       <label><input type="checkbox" data-key="disableAutoplay"> Turn off autoplay</label>
+      <label>Volume boost <span><input type="range" data-key="volumeBoost" min="1" max="10" step="1" data-suffix="x"> <output></output></span></label>
+      <label><input type="checkbox" data-key="shortcuts"> Keyboard shortcuts on the watch page</label>
+      <dl class="keys">
+        <dt><kbd>[</kbd> / <kbd>]</kbd></dt><dd>Speed down / up by 0.25x</dd>
+        <dt><kbd>\</kbd></dt><dd>Reset to default speed</dd>
+        <dt><kbd>Shift</kbd>+<kbd>L</kbd></dt><dd>Loop the whole video</dd>
+        <dt><kbd>Shift</kbd>+<kbd>A</kbd></dt><dd>A-B loop: set start, set end, turn off</dd>
+        <dt><kbd>Shift</kbd>+<kbd>S</kbd></dt><dd>Save a screenshot (PNG)</dd>
+      </dl>
     </section>
 
     <section>
@@ -42,9 +51,9 @@
       <label><input type="checkbox" data-key="widePlayer"> Wide player (theater mode fills the window)</label>
       <label>Dark theme <select data-key="theme"></select></label>
       <label><input type="checkbox" data-key="accentEnabled"> Custom progress bar colour <input type="color" data-key="accentColor"></label>
-      <label>Brightness <span><input type="range" data-key="brightness" min="0" max="200" step="5"> <output></output></span></label>
-      <label>Contrast <span><input type="range" data-key="contrast" min="0" max="200" step="5"> <output></output></span></label>
-      <label>Saturation <span><input type="range" data-key="saturation" min="0" max="200" step="5"> <output></output></span></label>
+      <label>Brightness <span><input type="range" data-key="brightness" min="0" max="200" step="5" data-suffix="%"> <output></output></span></label>
+      <label>Contrast <span><input type="range" data-key="contrast" min="0" max="200" step="5" data-suffix="%"> <output></output></span></label>
+      <label>Saturation <span><input type="range" data-key="saturation" min="0" max="200" step="5" data-suffix="%"> <output></output></span></label>
       <button type="button" id="reset-filters">Reset video filters</button>
     </section>
 

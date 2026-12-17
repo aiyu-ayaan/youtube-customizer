@@ -32,6 +32,8 @@
     defaultSpeed: { kind: 'enum', values: [0, ...SPEEDS], default: 0 }, // 0 = leave as is
     defaultQuality: { kind: 'enum', values: ['auto', ...QUALITIES], default: 'auto' },
     disableAutoplay: { kind: 'bool' },
+    volumeBoost: { kind: 'range', min: 1, max: 10, default: 1 }, // gain multiplier, 1 = off
+    shortcuts: { kind: 'bool', default: true },
   };
 
   const DEFAULT_BY_KIND = { int: 0, bool: false };
@@ -226,7 +228,16 @@
     return offered.find((q) => QUALITIES.indexOf(q) >= want) || offered[offered.length - 1];
   }
 
-  const api = { DEFAULTS, LIMITS, SCHEMA, THEMES, QUALITIES, normalize, buildCss, themeCss, shortsWatchUrl, pickQuality };
+  // One 0.25x step up or down from the current rate, snapped to the 0.25 grid, within 0.25x..16x.
+  function stepSpeed(rate, direction) {
+    const snapped = Math.round(rate / 0.25) * 0.25;
+    return Math.min(16, Math.max(0.25, snapped + direction * 0.25));
+  }
+
+  const api = {
+    DEFAULTS, LIMITS, SCHEMA, THEMES, QUALITIES,
+    normalize, buildCss, themeCss, shortsWatchUrl, pickQuality, stepSpeed,
+  };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.YTC = api;
 })(globalThis);

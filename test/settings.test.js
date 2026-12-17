@@ -102,3 +102,20 @@ test('pickQuality: exact, next lower, lowest, or none', () => {
   assert.equal(pickQuality(levels, 'auto'), null);
   assert.equal(pickQuality(['auto'], 'hd1080'), null);
 });
+
+test('stepSpeed: 0.25 steps, snapped and clamped', () => {
+  const { stepSpeed } = require('../src/settings.js');
+  assert.equal(stepSpeed(1, 1), 1.25);
+  assert.equal(stepSpeed(1, -1), 0.75);
+  assert.equal(stepSpeed(1.1, 1), 1.25);
+  assert.equal(stepSpeed(0.25, -1), 0.25);
+  assert.equal(stepSpeed(16, 1), 16);
+});
+
+test('normalize: volume boost and shortcuts', () => {
+  assert.equal(normalize({}).shortcuts, true);
+  assert.equal(normalize({ shortcuts: false }).shortcuts, false);
+  assert.equal(normalize({ volumeBoost: '3' }).volumeBoost, 3);
+  assert.equal(normalize({ volumeBoost: 50 }).volumeBoost, 10);
+  assert.equal(normalize({ volumeBoost: 0 }).volumeBoost, 1);
+});

@@ -27,7 +27,7 @@
 
   function showRangeValues() {
     for (const range of document.querySelectorAll('input[type="range"]')) {
-      range.parentElement.querySelector('output').value = `${range.value}%`;
+      range.parentElement.querySelector('output').value = range.value + range.dataset.suffix;
     }
   }
 
