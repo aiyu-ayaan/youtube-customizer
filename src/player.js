@@ -153,6 +153,27 @@
     }, 'image/png');
   }
 
+  // ---- speed badge ----
+  // Lives in the control bar so it fades in and out with the seekbar; shown only off 1x.
+  const badge = document.createElement('div');
+  Object.assign(badge.style, {
+    position: 'absolute', right: '0', bottom: 'calc(100% + 12px)', zIndex: '60',
+    padding: '4px 10px', borderRadius: '8px', background: 'rgba(0, 0, 0, 0.45)',
+    backdropFilter: 'blur(6px)', color: '#fff', font: '500 14px/1.4 Roboto, Arial, sans-serif',
+    pointerEvents: 'none', display: 'none',
+  });
+
+  function updateBadge() {
+    const v = video();
+    const controls = document.querySelector('#movie_player .ytp-chrome-bottom');
+    if (!v || !controls) return;
+    if (badge.parentNode !== controls) controls.appendChild(badge);
+    const rate = Math.round(v.playbackRate * 100) / 100;
+    badge.textContent = `${rate}x`;
+    badge.style.display = rate === 1 ? 'none' : '';
+  }
+  document.addEventListener('ratechange', updateBadge, true);
+
   // ---- keyboard shortcuts ----
   document.addEventListener('keydown', (e) => {
     if (!s?.shortcuts || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -190,6 +211,7 @@
   // ---- wiring ----
   function onPlayerEvent() {
     applyDefaults();
+    updateBadge();
     applyBoost();
     if (s?.disableAutoplay) turnOffAutoplay();
   }

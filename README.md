@@ -25,6 +25,7 @@ Chrome extension (Manifest V3, Chrome 111+) that tunes YouTube's layout and play
 - Default speed (0.25x–4x) and default quality (144p–4K, falls back to the best lower one).
 - Turn off autoplay.
 - Volume boost, 1x–10x.
+- Speed badge: a translucent label above the seekbar shows the current speed whenever it is not 1x, and hides with the player controls.
 - Keyboard shortcuts on the watch page (can be turned off):
 
 | Keys | Action |
